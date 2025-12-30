@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Governance Rules: 2025 vs GMSMMS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+        }
+        .summary-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .gap-box {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+        }
+        .compliance-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2196F3;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Database Governance Rules Comparison: 2025 Standards vs GMSMMS Database</h1>
+        
+        <div class="summary-box">
+            <h3>Executive Summary</h3>
+            <p><strong>Compliance Score: 90.08%</strong> ✅</p>
+            <p><strong>Finding:</strong> 645 of 716 tables (90.08%) have primary keys. 71 tables (9.92%) are missing primary keys.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">716</div>
+                <div class="stat-label">Total Tables</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">645</div>
+                <div class="stat-label">With Primary Key</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">71</div>
+                <div class="stat-label">Without Primary Key</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">90.08%</div>
+                <div class="stat-label">Compliance Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">852</div>
+                <div class="stat-label">Foreign Keys</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">1</div>
+                <div class="stat-label">Unique Constraints</div>
+            </div>
+        </div>
+
+        <h2>Chart 1: Primary Key Coverage</h2>
+        <div class="chart-container">
+            <canvas id="pkCoverageChart"></canvas>
+        </div>
+
+        <h2>Chart 2: Compliance by Table Category</h2>
+        <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <h2>Chart 3: Constraint Types Distribution</h2>
+        <div class="chart-container">
+            <canvas id="constraintChart"></canvas>
+        </div>
+
+        <h2>Chart 4: Compliance Gap Analysis</h2>
+        <div class="chart-container">
+            <canvas id="gapChart"></canvas>
+        </div>
+
+        <div class="compliance-box">
+            <h3>2025 Database Governance Rules</h3>
+            <ul>
+                <li>✅ <strong>Primary Keys:</strong> All tables must have primary keys</li>
+                <li>✅ <strong>Foreign Keys:</strong> Foreign key constraints for referential integrity</li>
+                <li>✅ <strong>Naming Conventions:</strong> Consistent naming patterns</li>
+                <li>✅ <strong>Constraints:</strong> Appropriate use of UNIQUE, CHECK, NOT NULL</li>
+                <li>✅ <strong>Indexes:</strong> Indexes on foreign keys and frequently queried columns</li>
+            </ul>
+        </div>
+
+        <div class="gap-box">
+            <h3>⚠️ Tables Missing Primary Keys (71 tables)</h3>
+            <p><strong>Common Categories:</strong></p>
+            <ul>
+                <li>Temporary/Staging tables (RELATION_TEMP, TABLE_TEMP)</li>
+                <li>Import/Export tables (GMS_IMPORTED_*)</li>
+                <li>Archive/Deleted tables (GMS_ARCH*, GMS_DEL*)</li>
+                <li>Log tables (AUTOTRC_LOG)</li>
+                <li>View-like tables (VWMMS_CONSUMP)</li>
+                <li>System configuration tables</li>
+            </ul>
+        </div>
+
+        <div class="compliance-box">
+            <h3>✅ What's Working Well</h3>
+            <ul>
+                <li><strong>90.08% Primary Key Coverage</strong> - Excellent compliance rate</li>
+                <li><strong>852 Foreign Keys</strong> - Strong referential integrity</li>
+                <li><strong>Good Naming Conventions</strong> - Clear prefixes (GMS_, MMS_, CMN_)</li>
+                <li><strong>Well-Structured Categories</strong> - Maintenance, Material, Common, Safety</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Chart 1: Primary Key Coverage
+        const ctx1 = document.getElementById('pkCoverageChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: ['With Primary Key', 'Without Primary Key'],
+                datasets: [{
+                    data: [645, 71],
+                    backgroundColor: ['#4CAF50', '#f44336'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Primary Key Coverage: 90.08% Compliant',
+                        font: { size: 16 }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Chart 2: Compliance by Category (actual data)
+        const ctx2 = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['GMS (Maintenance)', 'MMS (Material)', 'CMN (Common)', 'HSE (Safety)', 'Other'],
+                datasets: [
+                    {
+                        label: 'With PK',
+                        data: [316, 211, 85, 7, 26],
+                        backgroundColor: '#4CAF50'
+                    },
+                    {
+                        label: 'Without PK',
+                        data: [30, 19, 3, 0, 19],
+                        backgroundColor: '#f44336'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Primary Key Compliance by Table Category',
+                        font: { size: 16 }
+                    },
+                    legend: { display: true }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: { 
+                        stacked: true,
+                        beginAtZero: true,
+                        title: { display: true, text: 'Number of Tables' }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Constraint Types
+        const ctx3 = document.getElementById('constraintChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'pie',
+            data: {
+                labels: ['Primary Keys', 'Foreign Keys', 'Unique Constraints'],
+                datasets: [{
+                    data: [645, 852, 1],
+                    backgroundColor: ['#2196F3', '#FF9800', '#9C27B0'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Database Constraints Distribution',
+                        font: { size: 16 }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Chart 4: Gap Analysis
+        const ctx4 = document.getElementById('gapChart').getContext('2d');
+        new Chart(ctx4, {
+            type: 'bar',
+            data: {
+                labels: ['2025 Requirement', 'GMSMMS Current'],
+                datasets: [{
+                    label: 'Tables with Primary Keys',
+                    data: [716, 645],
+                    backgroundColor: ['#4CAF50', '#FF9800'],
+                    borderColor: ['#45a049', '#f57c00'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Gap Analysis: Required vs Current Primary Key Coverage',
+                        font: { size: 16 }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 716,
+                        title: { display: true, text: 'Number of Tables' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

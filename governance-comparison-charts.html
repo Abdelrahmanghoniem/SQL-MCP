@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Governance Rules Comparison: 2025 vs GMSMMS Database</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+        }
+        .summary-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .gap-box {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+        }
+        .key-findings {
+            background: #fce4ec;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #e91e63;
+        }
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Governance Rules Comparison: 2025 vs GMSMMS Database</h1>
+        
+        <div class="summary-box">
+            <h3>Executive Summary</h3>
+            <p><strong>Finding:</strong> GMSMMS database contains operational policies (maintenance/procurement), NOT corporate governance rules.</p>
+            <p><strong>Gap:</strong> 100% - No corporate governance rules exist in the database.</p>
+        </div>
+
+        <h2>Chart 1: Governance Coverage Comparison</h2>
+        <div class="chart-container">
+            <canvas id="coverageChart"></canvas>
+        </div>
+
+        <h2>Chart 2: 2025 Governance Rules by Category</h2>
+        <div class="chart-container">
+            <canvas id="rulesChart"></canvas>
+        </div>
+
+        <h2>Chart 3: Database Policy Types</h2>
+        <div class="chart-container">
+            <canvas id="policyChart"></canvas>
+        </div>
+
+        <h2>Chart 4: Gap Analysis</h2>
+        <div class="chart-container">
+            <canvas id="gapChart"></canvas>
+        </div>
+
+        <div class="key-findings">
+            <h3>Key Findings</h3>
+            <ul>
+                <li><strong>2025 Governance Rules:</strong> 11 key requirements across 3 categories</li>
+                <li><strong>GMSMMS Database:</strong> 9 policy tables (all operational, 0 governance)</li>
+                <li><strong>Coverage Gap:</strong> 0% - No overlap between governance rules and database content</li>
+            </ul>
+        </div>
+
+        <div class="gap-box">
+            <h3>What's Missing in GMSMMS Database</h3>
+            <ul>
+                <li>❌ Board composition requirements</li>
+                <li>❌ Director independence criteria</li>
+                <li>❌ Diversity mandates</li>
+                <li>❌ Director training requirements</li>
+                <li>❌ Term limits for directors</li>
+                <li>❌ Compliance standards</li>
+                <li>❌ Audit committee requirements</li>
+                <li>❌ Shareholder rights</li>
+                <li>❌ Fiduciary duty standards</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Chart 1: Coverage Comparison
+        const ctx1 = document.getElementById('coverageChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['2025 Governance Rules', 'GMSMMS Database'],
+                datasets: [{
+                    label: 'Governance Rules Coverage',
+                    data: [11, 0],
+                    backgroundColor: ['#4CAF50', '#f44336'],
+                    borderColor: ['#45a049', '#da190b'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Number of Governance Rules: 2025 Standards vs Database',
+                        font: { size: 16 }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Number of Rules' }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: 2025 Rules by Category
+        const ctx2 = document.getElementById('rulesChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Board & Directors', 'Compliance & Reporting', 'Internal Controls'],
+                datasets: [{
+                    data: [5, 3, 3],
+                    backgroundColor: ['#2196F3', '#FF9800', '#9C27B0'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '2025 Governance Rules Distribution',
+                        font: { size: 16 }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Chart 3: Database Policy Types
+        const ctx3 = document.getElementById('policyChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'pie',
+            data: {
+                labels: ['Operational Policies', 'Corporate Governance'],
+                datasets: [{
+                    data: [9, 0],
+                    backgroundColor: ['#FF5722', '#9E9E9E'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'GMSMMS Database Policy Tables',
+                        font: { size: 16 }
+                    },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Chart 4: Gap Analysis
+        const ctx4 = document.getElementById('gapChart').getContext('2d');
+        new Chart(ctx4, {
+            type: 'bar',
+            data: {
+                labels: ['Board & Directors', 'Compliance & Reporting', 'Internal Controls'],
+                datasets: [
+                    {
+                        label: '2025 Requirements',
+                        data: [5, 3, 3],
+                        backgroundColor: '#4CAF50',
+                        borderColor: '#45a049',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'In Database',
+                        data: [0, 0, 0],
+                        backgroundColor: '#f44336',
+                        borderColor: '#da190b',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Gap Analysis: Required vs Available',
+                        font: { size: 16 }
+                    },
+                    legend: { display: true, position: 'top' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Number of Rules' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
